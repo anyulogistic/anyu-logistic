@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Yandex 和其他搜索引擎都可以抓取
+
+Sitemap: https://anyu-logistic.com/sitemap.xml

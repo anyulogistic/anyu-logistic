@@ -85,6 +85,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .avatar img{width:100%;height:100%;object-fit:cover}
 .about-text h3{font-size:20px;margin-bottom:8px}
 .about-text p{color:var(--muted);font-size:15px}
+.stats-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.stat-box{flex:1;min-width:120px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.stat-box b{display:block;font-size:26px;color:var(--brand);font-weight:800}
+.stat-box span{font-size:13px;color:var(--muted)}
 
 /* Sections */
 section{padding:60px 0}
@@ -220,8 +224,14 @@ footer small{font-size:13px}
       <div class="avatar" id="avatar">👤</div>
       <div class="about-text">
         <h3 data-i18n="about.name">Ань Юйци</h3>
-        <p data-i18n="about.text">Основатель Anyu Trading. Живу и работаю в Гуанчжоу, говорю по-русски. Много лет помогаю клиентам из России и СНГ закупать товары в Китае и доставлять их: двойная очистка, белый таможенный, доставка до склада, поиск товара и оплата поставщику.</p>
+        <p data-i18n="about.text">Ваш партнёр по закупкам и логистике в Китае. 10 лет помогаю клиентам из России и СНГ закупать товары и доставлять их: двойная очистка, белый таможенный, доставка до склада, поиск товара и оплата поставщику.</p>
       </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><b data-i18n="about.s1n">10 лет</b><span data-i18n="about.s1d">опыт логистики</span></div>
+      <div class="stat-box"><b data-i18n="about.s2n">500+</b><span data-i18n="about.s2d">клиентов</span></div>
+      <div class="stat-box"><b data-i18n="about.s3n">500 м²</b><span data-i18n="about.s3d">склад</span></div>
+      <div class="stat-box"><b data-i18n="about.s4n">2 города</b><span data-i18n="about.s4d">Гуанчжоу + Иу</span></div>
     </div>
   </div>
 </section>
@@ -336,7 +346,11 @@ var I18N = {
     about: {
       title:"О нас",
       name:"Ань Юйци",
-      text:"Основатель Anyu Trading. Живу и работаю в Гуанчжоу, говорю по-русски. Много лет помогаю клиентам из России и СНГ закупать товары в Китае и доставлять их: двойная очистка, белый таможенный, доставка до склада, поиск товара и оплата поставщику."
+      text:"Ваш партнёр по закупкам и логистике в Китае. 10 лет помогаю клиентам из России и СНГ закупать товары и доставлять их: двойная очистка, белый таможенный, доставка до склада, поиск товара и оплата поставщику.",
+      s1n:"10 лет", s1d:"опыт логистики",
+      s2n:"500+", s2d:"клиентов",
+      s3n:"500 м²", s3d:"склад",
+      s4n:"2 города", s4d:"Гуанчжоу + Иу"
     },
     services: {
       title:"Что мы делаем",
@@ -408,7 +422,11 @@ var I18N = {
     about: {
       title:"关于我们",
       name:"安禹奇",
-      text:"Anyu Trading 创始人，常驻广州，会俄语。多年帮助俄罗斯及中亚客户在中国采购并运回：双清包税、白关报关、送货到仓、找货、代付货款。"
+      text:"你在中国的采购和物流搭档。十年帮助俄罗斯及中亚客户在中国采购并运回：双清包税、白关报关、送货到仓、找货、代付货款。",
+      s1n:"10年", s1d:"物流经验",
+      s2n:"500+", s2d:"客户",
+      s3n:"500㎡", s3d:"仓库",
+      s4n:"2个城市", s4d:"广州 + 义乌"
     },
     services: {
       title:"我们的服务",
@@ -480,7 +498,11 @@ var I18N = {
     about: {
       title:"About us",
       name:"Anyu Qi",
-      text:"Founder of Anyu Trading, based in Guangzhou, fluent in Russian. For years I've helped clients from Russia and CIS source and ship from China: DDP delivery, white customs clearance, warehouse delivery, product sourcing and supplier payments."
+      text:"Your sourcing and logistics partner in China. For 10 years I've helped clients from Russia and CIS source and ship from China: DDP delivery, white customs clearance, warehouse delivery, product sourcing and supplier payments.",
+      s1n:"10 yrs", s1d:"logistics experience",
+      s2n:"500+", s2d:"clients",
+      s3n:"500 m²", s3d:"warehouse",
+      s4n:"2 cities", s4d:"Guangzhou + Yiwu"
     },
     services: {
       title:"What we do",

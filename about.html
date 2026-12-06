@@ -29,6 +29,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 
 .page-head{padding:56px 0 24px;background:linear-gradient(180deg,var(--soft),#fff)}
 .page-head h1{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.page-head .slogan{color:var(--brand);font-size:18px;font-weight:600;margin-top:8px}
 
 section{padding:32px 0}
 .about-box{display:flex;gap:32px;align-items:flex-start}
@@ -39,7 +40,10 @@ section{padding:32px 0}
 .about-main p{color:var(--muted);font-size:16px;margin-bottom:14px}
 
 .highlight-list{display:flex;flex-direction:column;gap:10px;margin:20px 0}
-.hl-item{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stats-row{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0}
+.stat-box{flex:1;min-width:120px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.stat-box b{display:block;font-size:26px;color:var(--brand);font-weight:800}
+.stat-box span{font-size:13px;color:var(--muted)}.hl-item{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px}
 .hl-item .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);margin-top:8px;flex-shrink:0}
 .hl-item p{color:var(--muted);font-size:15px;margin:0}
 
@@ -88,6 +92,7 @@ footer small{font-size:13px}
 <div class="page-head">
   <div class="wrap">
     <h1 data-i18n="title">Обо мне</h1>
+    <p class="slogan" data-i18n="slogan">Ваш партнёр по закупкам и логистике в Китае</p>
   </div>
 </div>
 
@@ -98,9 +103,16 @@ footer small{font-size:13px}
       <div class="about-main">
         <h2 data-i18n="name">Ань Юйци</h2>
         <p data-i18n="p1">Основатель Anyu Trading. Живу и работаю в Гуанчжоу, говорю по-русски.</p>
-        <p data-i18n="p2">Много лет помогаю клиентам из России и СНГ закупать товары в Китае и доставлять их. Полный цикл: поиск товара, проверка качества на фабрике, оплата поставщику, логистика и растаможка до склада.</p>
+        <p data-i18n="p2">10 лет помогаю клиентам из России и СНГ закупать товары в Китае и доставлять их. Полный цикл: поиск товара, проверка качества на фабрике, оплата поставщику, логистика и растаможка до склада.</p>
         <p data-i18n="p3">Работаю по принципу «один агент — все задачи»: вам не нужно разбираться в китайском рынке, я беру всю рутину на себя.</p>
       </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box"><b data-i18n="s1n">10 лет</b><span data-i18n="s1d">опыт логистики</span></div>
+      <div class="stat-box"><b data-i18n="s2n">500+</b><span data-i18n="s2d">клиентов</span></div>
+      <div class="stat-box"><b data-i18n="s3n">500 м²</b><span data-i18n="s3d">склад</span></div>
+      <div class="stat-box"><b data-i18n="s4n">2 города</b><span data-i18n="s4d">Гуанчжоу + Иу</span></div>
     </div>
 
     <div class="highlight-list">
@@ -134,10 +146,15 @@ footer small{font-size:13px}
 var I18N = {
   ru: {
     title:"Обо мне",
+    slogan:"Ваш партнёр по закупкам и логистике в Китае",
     name:"Ань Юйци",
     p1:"Основатель Anyu Trading. Живу и работаю в Гуанчжоу, говорю по-русски.",
-    p2:"Много лет помогаю клиентам из России и СНГ закупать товары в Китае и доставлять их. Полный цикл: поиск товара, проверка качества на фабрике, оплата поставщику, логистика и растаможка до склада.",
+    p2:"10 лет помогаю клиентам из России и СНГ закупать товары в Китае и доставлять их. Полный цикл: поиск товара, проверка качества на фабрике, оплата поставщику, логистика и растаможка до склада.",
     p3:"Работаю по принципу «один агент — все задачи»: вам не нужно разбираться в китайском рынке, я беру всю рутину на себя.",
+    s1n:"10 лет", s1d:"опыт логистики",
+    s2n:"500+", s2d:"клиентов",
+    s3n:"500 м²", s3d:"склад",
+    s4n:"2 города", s4d:"Гуанчжоу + Иу",
     hl1:"База в Гуанчжоу — рядом с оптовыми рынками и фабриками",
     hl2:"Говорю по-русски — вы общаетесь без барьеров",
     hl3:"Полный цикл: от поиска товара до доставки до вашего склада",
@@ -149,10 +166,15 @@ var I18N = {
   },
   zh: {
     title:"个人简介",
+    slogan:"你在中国的采购和物流搭档",
     name:"安禹奇",
     p1:"Anyu Trading 创始人，常驻广州，会俄语。",
-    p2:"多年帮助俄罗斯及中亚客户在中国采购并运回。全流程：找货、工厂验货、代付货款、物流报关送到仓库。",
+    p2:"十年帮助俄罗斯及中亚客户在中国采购并运回。全流程：找货、工厂验货、代付货款、物流报关送到仓库。",
     p3:"我的原则是「一个代理，搞定所有事」：你不用搞懂中国市场，繁琐的事都交给我。",
+    s1n:"10年", s1d:"物流经验",
+    s2n:"500+", s2d:"客户",
+    s3n:"500㎡", s3d:"仓库",
+    s4n:"2个城市", s4d:"广州 + 义乌",
     hl1:"基地在广州——紧邻批发市场和工厂",
     hl2:"会说俄语——沟通无障碍",
     hl3:"全流程：从找货到送到你的仓库",
@@ -164,10 +186,15 @@ var I18N = {
   },
   en: {
     title:"About me",
+    slogan:"Your sourcing and logistics partner in China",
     name:"Anyu Qi",
     p1:"Founder of Anyu Trading. Based in Guangzhou, fluent in Russian.",
-    p2:"For years I've helped clients from Russia and CIS source products in China and ship them. Full cycle: sourcing, factory inspection, supplier payment, logistics and customs to your warehouse.",
+    p2:"For 10 years I've helped clients from Russia and CIS source products in China and ship them. Full cycle: sourcing, factory inspection, supplier payment, logistics and customs to your warehouse.",
     p3:"My principle is \"one agent, all tasks\": you don't need to figure out the Chinese market — I handle the routine for you.",
+    s1n:"10 yrs", s1d:"logistics experience",
+    s2n:"500+", s2d:"clients",
+    s3n:"500 m²", s3d:"warehouse",
+    s4n:"2 cities", s4d:"Guangzhou + Yiwu",
     hl1:"Based in Guangzhou — close to wholesale markets and factories",
     hl2:"Fluent in Russian — no language barrier",
     hl3:"Full cycle: from sourcing to delivery to your warehouse",

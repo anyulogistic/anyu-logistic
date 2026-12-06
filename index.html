@@ -279,15 +279,6 @@ footer small{font-size:13px}
     </div>
 
     <div style="margin-top:36px">
-      <h3 style="font-size:18px;margin-bottom:14px" data-i18n="contact.direct">Или свяжитесь с нами напрямую</h3>
-      <div class="channels">
-        <a class="channel tg" href="https://t.me/+8615561949321" target="_blank" rel="noopener">Telegram</a>
-        <a class="channel mail" href="mailto:18310451411@163.com">Email</a>
-        <a class="channel wa" href="https://wa.me/8615561949321" target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-
-    <div style="margin-top:36px">
       <h3 style="font-size:18px;margin-bottom:14px" data-i18n="contact.scan">Отсканируйте, чтобы добавить</h3>
       <div class="qr-row">
         <div class="qr-card">
@@ -303,7 +294,7 @@ footer small{font-size:13px}
           <span data-i18n="contact.wechat">WeChat</span>
         </div>
       </div>
-      <p class="form-note" data-i18n="contact.scanNote">Email: 18310451411@163.com</p>
+      <p class="form-note">Email: 18310451411@163.com</p>
     </div>
   </div>
 </section>
@@ -593,10 +584,7 @@ function render(l){
     b.classList.toggle('active', b.getAttribute('data-lang')===l);
   });
 
-  // 更新联系方式链接
-  document.querySelector('.channel.tg').href = 'https://t.me/' + CONTACT.tg;
-  document.querySelector('.channel.mail').href = 'mailto:' + CONTACT.email;
-  document.querySelector('.channel.wa').href = 'https://wa.me/' + CONTACT.wa;
+  // 联系方式已改为二维码展示，无需更新链接
 }
 
 document.querySelectorAll('.lang-switch button').forEach(function(b){

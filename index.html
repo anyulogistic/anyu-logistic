@@ -26,7 +26,7 @@
   "name": "Anyu Trading",
   "description": "Логистика из Китая в Россию: двойная очистка с налогами, белый таможенный, доставка до склада, поиск товара и оплата поставщику.",
   "url": "https://anyu-logistic.com/",
-  "email": "18310451411@163.com",
+  "email": "2416486259@qq.com",
   "areaServed": ["RU", "KZ", "BY"],
   "knowsLanguage": ["ru", "zh", "en"],
   "sameAs": []
@@ -166,9 +166,9 @@ footer small{font-size:13px}
     <a href="#top" class="logo">Anyu<span>Trading</span></a>
     <div class="nav-right">
       <nav class="nav-links">
-        <a href="#routes" data-i18n="nav.routes">Маршруты</a>
-        <a href="#services" data-i18n="nav.services">Услуги</a>
-        <a href="#about" data-i18n="nav.about">О нас</a>
+        <a href="services.html" data-i18n="nav.services">Услуги</a>
+        <a href="about.html" data-i18n="nav.about">О нас</a>
+        <a href="blog.html" data-i18n="nav.blog">Блог</a>
         <a href="#contact" class="cta" data-i18n="nav.cta">Заявка</a>
       </nav>
       <div class="lang-switch">
@@ -294,7 +294,7 @@ footer small{font-size:13px}
           <span data-i18n="contact.wechat">WeChat</span>
         </div>
       </div>
-      <p class="form-note">Email: 18310451411@163.com</p>
+      <p class="form-note">Email: 2416486259@qq.com</p>
     </div>
   </div>
 </section>
@@ -311,11 +311,11 @@ footer small{font-size:13px}
 
 <script>
 // ===== 三语内容数据 =====
-var CONTACT = { email: "18310451411@163.com", tg: "+8615561949321", wa: "8615561949321" };
+var CONTACT = { email: "2416486259@qq.com", tg: "+8615561949321", wa: "8615561949321" };
 
 var I18N = {
   ru: {
-    nav: { about:"О нас", services:"Услуги", process:"Как работаем", blog:"Блог", cta:"Заявка", routes:"Маршруты" },
+    nav: { about:"Обо мне", services:"Услуги", process:"Как работаем", blog:"Статьи", cta:"Заявка", routes:"Маршруты" },
     routes: {
       title:"Маршруты и сроки",
       sub:"Отправляем из Гуанчжоу и Иу. Честные сроки — как есть.",
@@ -380,14 +380,14 @@ var I18N = {
       direct:"Или свяжитесь с нами напрямую",
       scan:"Отсканируйте, чтобы добавить",
       wechat:"WeChat",
-      scanNote:"Email: 18310451411@163.com",
+      scanNote:"Email: 2416486259@qq.com",
       types:["Логистика из Китая в Россию","Двойная очистка / белый таможенный","Поиск товара","Проверка качества","Оплата поставщику","Перевод / сопровождение","Другое"]
     },
     footer:{ tag:"Логистика, растаможка и закупки из Китая в Россию." }
   },
 
   zh: {
-    nav: { about:"关于我们", services:"服务项目", process:"合作流程", blog:"博客", cta:"立即询价", routes:"线路" },
+    nav: { about:"个人简介", services:"业务介绍", process:"合作流程", blog:"文章", cta:"立即询价", routes:"线路" },
     routes: {
       title:"线路与时效",
       sub:"广州、义乌两地集货，时效如实标注。",
@@ -452,14 +452,14 @@ var I18N = {
       direct:"或直接联系我们",
       scan:"扫码添加",
       wechat:"微信",
-      scanNote:"邮箱: 18310451411@163.com",
+      scanNote:"邮箱: 2416486259@qq.com",
       types:["中国到俄罗斯物流","双清包税 / 白关报关","找货","验货","代付货款","翻译 / 陪同","其他"]
     },
     footer:{ tag:"中国到俄罗斯的物流、报关与采购。" }
   },
 
   en: {
-    nav: { about:"About", services:"Services", process:"How we work", blog:"Blog", cta:"Get a quote", routes:"Routes" },
+    nav: { about:"About me", services:"Services", process:"How we work", blog:"Articles", cta:"Get a quote", routes:"Routes" },
     routes: {
       title:"Routes & transit times",
       sub:"We ship from Guangzhou and Yiwu. Honest transit times — as they are.",
@@ -524,7 +524,7 @@ var I18N = {
       direct:"Or contact us directly",
       scan:"Scan to add",
       wechat:"WeChat",
-      scanNote:"Email: 18310451411@163.com",
+      scanNote:"Email: 2416486259@qq.com",
       types:["China-to-Russia logistics","DDP / white customs clearance","Product sourcing","Quality inspection","Supplier payment","Translation / support","Other"]
     },
     footer:{ tag:"Logistics, customs and sourcing from China to Russia." }
@@ -591,7 +591,7 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
   b.addEventListener('click', function(){ render(b.getAttribute('data-lang')); });
 });
 
-// 表单提交
+// 表单提交 → Formspree（客资发到邮箱）
 document.getElementById('leadForm').addEventListener('submit', function(e){
   e.preventDefault();
   var name = document.getElementById('name').value.trim();
@@ -599,11 +599,39 @@ document.getElementById('leadForm').addEventListener('submit', function(e){
   var type = document.getElementById('type').value;
   var message = document.getElementById('message').value.trim();
   var d = I18N[lang];
-  var subject = (lang==='zh' ? '网站询盘: ' : lang==='en' ? 'Website inquiry: ' : 'Заявка с сайта: ') + type;
-  var body = 'Name: ' + name + '\nContact: ' + contact + '\nType: ' + type + '\n\n' + message;
-  window.location.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  document.getElementById('formOk').style.display = 'block';
-  e.target.reset();
+
+  var formData = new FormData();
+  formData.append('name', name);
+  formData.append('contact', contact);
+  formData.append('interest', type);
+  formData.append('message', message);
+  formData.append('lang', lang);
+
+  var btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = (lang==='zh' ? '提交中...' : lang==='en' ? 'Sending...' : 'Отправка...');
+
+  fetch('https://formspree.io/f/xwlbkrgy', {
+    method: 'POST',
+    body: formData,
+    headers: { 'Accept': 'application/json' }
+  }).then(function(res){
+    if (res.ok) {
+      document.getElementById('formOk').style.display = 'block';
+      e.target.reset();
+      btn.disabled = false;
+      btn.textContent = d.contact.send;
+    } else {
+      throw new Error('submit failed');
+    }
+  }).catch(function(){
+    // 失败兜底：降级为邮件客户端
+    var subject = (lang==='zh' ? '网站询盘: ' : lang==='en' ? 'Website inquiry: ' : 'Заявка с сайта: ') + type;
+    var body = 'Name: ' + name + '\nContact: ' + contact + '\nType: ' + type + '\n\n' + message;
+    window.location.href = 'mailto:' + CONTACT.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    btn.disabled = false;
+    btn.textContent = d.contact.send;
+  });
 });
 
 // 初始渲染

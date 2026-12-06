@@ -26,7 +26,7 @@
   "name": "Anyu Trading",
   "description": "Логистика из Китая в Россию: двойная очистка с налогами, белый таможенный, доставка до склада, поиск товара и оплата поставщику.",
   "url": "https://anyu-logistic.com/",
-  "email": "CONTACT@EXAMPLE.COM",
+  "email": "18310451411@163.com",
   "areaServed": ["RU", "KZ", "BY"],
   "knowsLanguage": ["ru", "zh", "en"],
   "sameAs": []
@@ -132,6 +132,12 @@ section{padding:60px 0}
 .channel.tg{background:#229ED9;color:#fff}
 .channel.mail{background:#0b6e4f;color:#fff}
 .channel.wa{background:#25D366;color:#fff}
+
+/* QR codes */
+.qr-row{display:flex;gap:20px;flex-wrap:wrap;margin-top:8px}
+.qr-card{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;width:170px}
+.qr-card img{width:130px;height:130px;object-fit:contain;display:block}
+.qr-card span{font-size:14px;font-weight:600;color:var(--fg)}
 
 footer{background:#1a1d24;color:#aab2c0;padding:40px 0;margin-top:20px}
 footer a{color:#fff}
@@ -275,10 +281,29 @@ footer small{font-size:13px}
     <div style="margin-top:36px">
       <h3 style="font-size:18px;margin-bottom:14px" data-i18n="contact.direct">Или свяжитесь с нами напрямую</h3>
       <div class="channels">
-        <a class="channel tg" href="https://t.me/YOUR_TELEGRAM" target="_blank" rel="noopener">Telegram</a>
-        <a class="channel mail" href="mailto:CONTACT@EXAMPLE.COM">Email</a>
-        <a class="channel wa" href="https://wa.me/YOUR_WHATSAPP" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="channel tg" href="https://t.me/+8615561949321" target="_blank" rel="noopener">Telegram</a>
+        <a class="channel mail" href="mailto:18310451411@163.com">Email</a>
+        <a class="channel wa" href="https://wa.me/8615561949321" target="_blank" rel="noopener">WhatsApp</a>
       </div>
+    </div>
+
+    <div style="margin-top:36px">
+      <h3 style="font-size:18px;margin-bottom:14px" data-i18n="contact.scan">Отсканируйте, чтобы добавить</h3>
+      <div class="qr-row">
+        <div class="qr-card">
+          <img src="qr-telegram.png" alt="Telegram QR" loading="lazy">
+          <span>Telegram</span>
+        </div>
+        <div class="qr-card">
+          <img src="qr-whatsapp.png" alt="WhatsApp QR" loading="lazy">
+          <span>WhatsApp</span>
+        </div>
+        <div class="qr-card">
+          <img src="qr-wechat.png" alt="WeChat QR" loading="lazy">
+          <span data-i18n="contact.wechat">WeChat</span>
+        </div>
+      </div>
+      <p class="form-note" data-i18n="contact.scanNote">Email: 18310451411@163.com</p>
     </div>
   </div>
 </section>
@@ -295,7 +320,7 @@ footer small{font-size:13px}
 
 <script>
 // ===== 三语内容数据 =====
-var CONTACT = { email: "CONTACT@EXAMPLE.COM", tg: "YOUR_TELEGRAM", wa: "YOUR_WHATSAPP" };
+var CONTACT = { email: "18310451411@163.com", tg: "+8615561949321", wa: "8615561949321" };
 
 var I18N = {
   ru: {
@@ -362,6 +387,9 @@ var I18N = {
       fName:"Ваше имя", fContact:"Телефон / Telegram / Email", fType:"Что вас интересует", fMsg:"Описание товара или вопроса",
       send:"Отправить заявку", note:"Нажимая кнопку, вы соглашаетесь на обработку ваших данных.",
       direct:"Или свяжитесь с нами напрямую",
+      scan:"Отсканируйте, чтобы добавить",
+      wechat:"WeChat",
+      scanNote:"Email: 18310451411@163.com",
       types:["Логистика из Китая в Россию","Двойная очистка / белый таможенный","Поиск товара","Проверка качества","Оплата поставщику","Перевод / сопровождение","Другое"]
     },
     footer:{ tag:"Логистика, растаможка и закупки из Китая в Россию." }
@@ -431,6 +459,9 @@ var I18N = {
       fName:"你的名字", fContact:"电话 / Telegram / 邮箱", fType:"你感兴趣的服务", fMsg:"商品或问题描述",
       send:"提交询盘", note:"点击提交即表示同意我们为联系你而处理你的信息。",
       direct:"或直接联系我们",
+      scan:"扫码添加",
+      wechat:"微信",
+      scanNote:"邮箱: 18310451411@163.com",
       types:["中国到俄罗斯物流","双清包税 / 白关报关","找货","验货","代付货款","翻译 / 陪同","其他"]
     },
     footer:{ tag:"中国到俄罗斯的物流、报关与采购。" }
@@ -500,6 +531,9 @@ var I18N = {
       fName:"Your name", fContact:"Phone / Telegram / Email", fType:"What do you need", fMsg:"Describe your product or question",
       send:"Send inquiry", note:"By submitting, you agree to us processing your data to contact you.",
       direct:"Or contact us directly",
+      scan:"Scan to add",
+      wechat:"WeChat",
+      scanNote:"Email: 18310451411@163.com",
       types:["China-to-Russia logistics","DDP / white customs clearance","Product sourcing","Quality inspection","Supplier payment","Translation / support","Other"]
     },
     footer:{ tag:"Logistics, customs and sourcing from China to Russia." }

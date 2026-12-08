@@ -43,6 +43,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .back{margin-top:36px;display:inline-block;color:var(--brand);font-weight:700}
 .back::before{content:"← "}
 
+/* 浏览量小眼睛 */
+.views{margin-top:28px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.views .eye{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center}
+.views b{color:var(--fg);font-weight:600}
+.views .sep{margin:0 4px;color:var(--line)}
+
 footer{background:#1a1d24;color:#aab2c0;padding:40px 0;margin-top:40px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
 footer small{font-size:13px}
@@ -89,6 +95,13 @@ footer small{font-size:13px}
       <span data-i18n="date">7 декабря 2026</span>
     </div>
     <div data-i18n="body"></div>
+    <div class="views" id="viewsBox" style="display:none">
+      <span class="eye" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+      </span>
+      <span data-i18n="viewsLabel">Просмотры:</span>
+      <b id="viewsCount">0</b>
+    </div>
     <a href="../blog.html" class="back" data-i18n="back">Все статьи</a>
   </div>
 </div>
@@ -110,6 +123,7 @@ var I18N = {
     tag:"Логистика",
     date:"7 декабря 2026",
     back:"Все статьи",
+    viewsLabel:"Просмотры:",
     footerTag:"Логистика, растаможка и закупки из Китая в Россию.",
     body:'<p>Тот, кто возит грузы по этому маршруту, знает: фраза «машина вышла — значит доедет» не работает. Политика, дороги, топливо, наличие машин, погранпереход — сдвинется любое звено, и сроки поплыли, а расходы выросли.</p>'+
 '<h2>Навигация и пломбы: три отдельных риска</h2>'+
@@ -154,6 +168,7 @@ var I18N = {
     tag:"物流",
     date:"2026年12月7日",
     back:"全部文章",
+    viewsLabel:"浏览量：",
     footerTag:"中国到俄罗斯的物流、报关与采购。",
     body:'<p>跑中俄公路运输的同行都清楚，这条线从来不是「发车就稳到」。政策、路况、燃油、车源、口岸，任何一环变动，都会直接拉长时效、增加成本。</p>'+
 '<h2>导航与定位新规：三套独立风险</h2>'+
@@ -193,6 +208,7 @@ var I18N = {
     tag:"Logistics",
     date:"December 7, 2026",
     back:"All articles",
+    viewsLabel:"Views:",
     footerTag:"Logistics, customs and sourcing from China to Russia.",
     body:'<p>Anyone who runs trucks on this route knows the saying "the truck left, so it will arrive" doesn\'t work. Policy, roads, fuel, trucks, border crossings — shift any link and timelines slip, costs climb.</p>'+
 '<h2>Navigation and seals: three separate risks</h2>'+
@@ -247,6 +263,27 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
   b.addEventListener('click', function(){ render(b.getAttribute('data-lang')); });
 });
 render('ru');
+
+// 浏览量计数器：先 POST +1，再用返回的真实值渲染
+(function(){
+  var KEY = 'blog-avtoperevozki-uzkie-mesta';
+  var box = document.getElementById('viewsBox');
+  var num = document.getElementById('viewsCount');
+  function show(n){
+    if (box) box.style.display = 'flex';
+    if (num) num.textContent = String(n);
+  }
+  // 读取当前值（先显示，不 +1）
+  fetch('/api/views?key=' + encodeURIComponent(KEY))
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (d && typeof d.views === 'number') show(d.views); })
+    .catch(function(){ /* 接口不可用时静默隐藏 */ });
+  // 访问 +1（异步，成功后刷新显示）
+  fetch('/api/views?key=' + encodeURIComponent(KEY), { method: 'POST' })
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if (d && typeof d.views === 'number') show(d.views); })
+    .catch(function(){});
+})();
 </script>
 
 </body>

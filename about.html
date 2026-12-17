@@ -12,10 +12,26 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded-latin-wght-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-cyrillic-wght-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2">
-<script src="assets/site.js?v=1"></script>
+<link rel="stylesheet" href="assets/site.css?v=3">
+<script src="assets/site.js?v=3"></script>
 </head>
 <body>
+
+<!-- Opening curtain (CSS-driven; auto-hides even if JS fails) -->
+<div class="loader" aria-hidden="true">
+  <div class="ld-panel ld-p1"></div>
+  <div class="ld-panel ld-p2"></div>
+  <div class="ld-in">
+    <div class="ld-row"><span>Anyu Trading</span><span>China → Russia</span></div>
+    <div class="ld-mid">
+      <span class="ld-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 18.5L12 5.5l7.5 13"/><path d="M8.4 14.2h7.2"/></svg></span>
+      <span class="ld-num" id="ldNum">000</span>
+    </div>
+    <div class="ld-bar"><i></i></div>
+  </div>
+</div>
+
+
 
 <header>
   <div class="wrap nav">

@@ -1,6 +1,51 @@
-/* Anyu Trading — shared UI behaviours (menu, sticky header, scroll reveal) */
+/* Anyu Trading — shared UI behaviours (opening loader, menu, pill header, scroll reveal, scroll fx) */
 (function(){
   'use strict';
+
+  /* ---------- Opening loader: count 000 -> 100 while the CSS curtain plays ---------- */
+  function initLoader(){
+    var num = document.getElementById('ldNum');
+    if (!num) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce){ num.textContent = '100'; return; }
+    var dur = 880, start = null;
+    function pad3(v){ return (v < 10 ? '00' : v < 100 ? '0' : '') + v; }
+    function tick(){
+      var now = (window.performance && performance.now) ? performance.now() : Date.now();
+      if (start === null) start = now;
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 2);
+      num.textContent = pad3(Math.round(eased * 100));
+      if (p < 1) setTimeout(tick, 16);
+    }
+    tick();
+  }
+
+  /* ---------- Scroll feedback: top progress rail + --sy (px scrolled) for parallax ---------- */
+  function initScrollFx(){
+    var bar = document.createElement('div');
+    bar.className = 's-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<i></i>';
+    document.body.appendChild(bar);
+    var fill = bar.firstChild, root = document.documentElement, queued = false;
+    function update(){
+      queued = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      var max = Math.max(1, root.scrollHeight - window.innerHeight);
+      var p = Math.max(0, Math.min(1, y / max));
+      fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      root.style.setProperty('--sy', String(Math.round(y)));
+    }
+    function onScroll(){
+      if (queued) return;
+      queued = true;
+      setTimeout(update, 16);
+    }
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+  }
 
   var revealQueued = false;
 
@@ -24,6 +69,8 @@
   window.observeReveal = scheduleReveal;
 
   function initReveal(){
+    // section headings join the reveal system (also drives the hand-drawn squiggle stroke-in)
+    document.querySelectorAll('.section-title').forEach(function(el){ el.classList.add('reveal'); });
     document.documentElement.classList.add('reveal-ready');
     scheduleReveal();
     window.addEventListener('scroll', scheduleReveal, { passive: true });
@@ -73,9 +120,11 @@
   }
 
   function init(){
+    initLoader();
     initHeader();
     initMenu();
     initReveal();
+    initScrollFx();
   }
 
   if (document.readyState === 'loading'){

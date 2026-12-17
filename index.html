@@ -33,10 +33,12 @@
 }
 </script>
 
-<!-- Fonts: self-hosted Inter / Inter Tight (latin + cyrillic) -->
+<!-- Fonts: self-hosted Unbounded (display) / JetBrains Mono (labels) / Inter (body) -->
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded-latin-wght-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-cyrillic-wght-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script src="assets/site.js?v=1"></script>
 </head>
 <body>
@@ -107,11 +109,15 @@
             <span class="rv-chip" data-i18n="heroVis.road">Авто · 12–15 дней</span>
             <span class="rv-chip" data-i18n="heroVis.rail">Ж/д · 18–25 дней</span>
           </div>
+          <div class="rv-bar"></div>
+          <div class="rv-stamp">APPROVED<span>ANYU · 2026</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
 
 <section id="routes">
   <div class="wrap">
@@ -244,6 +250,7 @@ var I18N = {
       badges:["Хоргос","Маньчжурия","Суйфэньхэ","Склад в Москве","Гуанчжоу","Иу"]
     },
     heroVis: {label:"Маршрут", status:"Линия работает", from:"Гуанчжоу · Иу", fromSub:"склад консолидации", via:"Хоргос · Маньчжурия · Суйфэньхэ", viaSub:"погранпереходы", to:"Москва", toSub:"до вашего склада", road:"Авто · 12–15 дней", rail:"Ж/д · 18–25 дней"},
+    ticker: ["Китай → Россия","Авто · 12–15 дней","Ж/д · 18–25 дней","Двойная очистка","Белый таможенный","Гуанчжоу · Иу"],
     hero: {
       eyebrow:"Китай → Россия · логистика и закупки",
       title:"Доставим груз из Китая в Россию <em>под ключ</em>",
@@ -322,6 +329,7 @@ var I18N = {
       badges:["霍尔果斯","满洲里","绥芬河","莫斯科仓","广州","义乌"]
     },
     heroVis: {label:"运输线路", status:"线路运行中", from:"广州 · 义乌", fromSub:"集货仓", via:"霍尔果斯 · 满洲里 · 绥芬河", viaSub:"边境口岸", to:"莫斯科", toSub:"送到你的仓库", road:"陆运 · 12–15天", rail:"铁路 · 18–25天"},
+    ticker: ["中国 → 俄罗斯","陆运 · 12–15天","铁路 · 18–25天","双清包税","白关报关","广州 · 义乌"],
     hero: {
       eyebrow:"中国 → 俄罗斯 · 物流与采购",
       title:"中国到俄罗斯 <em>全程物流</em>，一站搞定",
@@ -400,6 +408,7 @@ var I18N = {
       badges:["Khorgos","Manzhouli","Suifenhe","Moscow warehouse","Guangzhou","Yiwu"]
     },
     heroVis: {label:"Route", status:"Line active", from:"Guangzhou · Yiwu", fromSub:"consolidation warehouse", via:"Khorgos · Manzhouli · Suifenhe", viaSub:"border crossings", to:"Moscow", toSub:"to your warehouse", road:"Road · 12–15 days", rail:"Rail · 18–25 days"},
+    ticker: ["China → Russia","Road · 12–15 days","Rail · 18–25 days","DDP with taxes","White customs","Guangzhou · Yiwu"],
     hero: {
       eyebrow:"China → Russia · logistics & sourcing",
       title:"China-to-Russia logistics, <em>all in one place</em>",
@@ -480,6 +489,13 @@ function render(l){
     var val = key.split('.').reduce(function(o,k){ return o ? o[k] : undefined; }, d);
     if (val !== undefined) el.innerHTML = val;
   });
+
+  // 跑马灯（半组文案重复 3 遍 ≥ 超宽屏宽度，再整体复制一份，translateX(-50%) 无缝循环）
+  var tt = document.getElementById('tickerTrack');
+  if (tt && d.ticker){
+    var half = d.ticker.concat(d.ticker, d.ticker);
+    tt.innerHTML = half.concat(half).map(function(t){ return '<span class="tk">'+t+'</span>'; }).join('');
+  }
 
   var pad = function(n){ return (n < 10 ? '0' : '') + n; };
   var routeIcons = [

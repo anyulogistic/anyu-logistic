@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Anyu Trading</title>
+<meta name="robots" content="noindex, follow">
+<!-- Fonts: self-hosted Unbounded (display) / JetBrains Mono (labels) / Inter (body) -->
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-cyrillic-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-cyrillic-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin-wght-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<script src="/assets/site.js?v=1"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="/" class="logo" aria-label="Anyu Trading">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 18.5L12 5.5l7.5 13"/><path d="M8.4 14.2h7.2"/></svg></span>
+      Anyu<span class="logo-word">Trading</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="/services.html" data-i18n="nav.services">Услуги</a>
+      <a href="/about.html" data-i18n="nav.about">Обо мне</a>
+      <a href="/blog.html" data-i18n="nav.blog">Статьи</a>
+      <a href="/#contact" class="cta" data-i18n="nav.cta">Заявка</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ru" class="active">RU</button>
+        <button type="button" data-lang="zh">中</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="err-page">
+  <div class="wrap">
+    <div class="err-inner">
+      <span class="err-eyebrow" data-i18n="eyebrow">Ошибка 404 · страница не найдена</span>
+      <div class="err-code" aria-hidden="true">404</div>
+      <div class="err-stamp" aria-hidden="true">LOST IN TRANSIT</div>
+      <h1 class="err-title" data-i18n="title">Эта страница ушла в другой рейс</h1>
+      <p class="err-text" data-i18n="text">Проверьте адрес или вернитесь на главную — там маршруты, сроки и заявка. Если искали что-то конкретное, напишите нам, найдём.</p>
+      <div class="err-actions">
+        <a class="btn btn-primary" href="/" data-i18n="home">На главную</a>
+        <a class="btn btn-ghost" href="/#contact" data-i18n="contact">Написать нам</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="f-logo">Anyu Trading</div>
+      <small data-i18n="footer.tag">Логистика, растаможка и закупки из Китая в Россию.</small>
+    </div>
+    <small>© 2026 Anyu Trading</small>
+  </div>
+</footer>
+
+<script>
+var I18N = {
+  ru: {
+    eyebrow:"Ошибка 404 · страница не найдена",
+    title:"Эта страница ушла в другой рейс",
+    text:"Проверьте адрес или вернитесь на главную — там маршруты, сроки и заявка. Если искали что-то конкретное, напишите нам, найдём.",
+    home:"На главную",
+    contact:"Написать нам",
+    nav:{ services:"Услуги", about:"Обо мне", blog:"Статьи", cta:"Заявка" },
+    footer:{ tag:"Логистика, растаможка и закупки из Китая в Россию." }
+  },
+  zh: {
+    eyebrow:"错误 404 · 页面不存在",
+    title:"这个页面已经发往别的线路了",
+    text:"请检查地址，或者回到首页——线路、时效和询价都在那里。如果你在找具体内容，直接联系我们也行。",
+    home:"返回首页",
+    contact:"联系我们",
+    nav:{ services:"业务介绍", about:"个人简介", blog:"文章", cta:"立即询价" },
+    footer:{ tag:"中国到俄罗斯的物流、报关与采购。" }
+  },
+  en: {
+    eyebrow:"Error 404 · page not found",
+    title:"This page has been rerouted",
+    text:"Check the address or head back to the home page — routes, transit times and the inquiry form are all there. Looking for something specific? Message us and we will find it.",
+    home:"Back to home",
+    contact:"Contact us",
+    nav:{ services:"Services", about:"About me", blog:"Articles", cta:"Get a quote" },
+    footer:{ tag:"Logistics, customs and sourcing from China to Russia." }
+  }
+};
+
+function render(l){
+  var d = I18N[l];
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var key = el.getAttribute('data-i18n');
+    var val = key.split('.').reduce(function(o,k){ return o ? o[k] : undefined; }, d);
+    if (val !== undefined) el.innerHTML = val;
+  });
+  document.querySelectorAll('.lang-switch button').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-lang') === l);
+  });
+}
+document.querySelectorAll('.lang-switch button').forEach(function(b){
+  b.addEventListener('click', function(){ render(b.getAttribute('data-lang')); });
+});
+render('ru');
+</script>
+
+</body>
+</html>

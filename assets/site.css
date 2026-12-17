@@ -550,6 +550,11 @@ section .wrap > * + .section-title{margin-top:64px}
 }
 .mail-line:hover{background:var(--ink);color:var(--signal)}
 
+/* About page: text links to services / blog */
+.about-links{margin-top:22px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.about-links a{color:var(--ink);border-bottom:2px solid var(--signal)}
+.about-links a:hover{background:var(--signal)}
+
 /* ---------- Article (blog post) ---------- */
 .article{padding:52px 0 80px}
 .article .wrap{max-width:780px}

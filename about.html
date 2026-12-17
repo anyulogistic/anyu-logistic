@@ -6,7 +6,60 @@
 <title>Обо мне — Ань Юйци | Anyu Trading</title>
 <meta name="description" content="Ань Юйци — основатель Anyu Trading. Логистика из Китая в Россию, двойная очистка, белый таможенный, поиск товара и оплата поставщику.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://anyu-logistic.com/about.html">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Anyu Trading">
+<meta property="og:title" content="Обо мне — Ань Юйци | Anyu Trading">
+<meta property="og:description" content="Ань Юйци — основатель Anyu Trading. Логистика из Китая в Россию, двойная очистка, белый таможенный, поиск товара и оплата поставщику.">
+<meta property="og:url" content="https://anyu-logistic.com/about">
+<meta property="og:image" content="https://anyu-logistic.com/assets/og/about.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ань Юйци — основатель Anyu Trading, Гуанчжоу">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Обо мне — Ань Юйци | Anyu Trading">
+<meta name="twitter:description" content="Ань Юйци — основатель Anyu Trading. Логистика из Китая в Россию, двойная очистка, белый таможенный, поиск товара и оплата поставщику.">
+<meta name="twitter:image" content="https://anyu-logistic.com/assets/og/about.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "AboutPage",
+   "@id": "https://anyu-logistic.com/about#page",
+   "url": "https://anyu-logistic.com/about",
+   "name": "Обо мне — Ань Юйци",
+   "inLanguage": "ru",
+   "image": "https://anyu-logistic.com/avatar.jpg",
+   "mainEntity": {"@id": "https://anyu-logistic.com/#person"},
+   "isPartOf": {"@id": "https://anyu-logistic.com/#website"}
+  },
+  {
+   "@type": "Person",
+   "@id": "https://anyu-logistic.com/#person",
+   "name": "Ань Юйци",
+   "alternateName": "Anyu Qi",
+   "jobTitle": "Основатель Anyu Trading",
+   "description": "Основатель Anyu Trading. 10 лет помогает клиентам из России и СНГ закупать товары в Китае и доставлять их: поиск товара, проверка качества на фабрике, оплата поставщику, логистика и растаможка до склада.",
+   "image": "https://anyu-logistic.com/avatar.jpg",
+   "url": "https://anyu-logistic.com/about",
+   "worksFor": {"@type": "Organization", "name": "Anyu Trading", "url": "https://anyu-logistic.com/"},
+   "knowsLanguage": ["ru", "zh"],
+   "email": "mailto:18310451411@163.com",
+   "workLocation": {"@type": "Place", "name": "Гуанчжоу, Китай"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://anyu-logistic.com/about#breadcrumbs",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://anyu-logistic.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Обо мне", "item": "https://anyu-logistic.com/about"}
+   ]
+  }
+ ]
+}
+</script>
+<link rel="canonical" href="https://anyu-logistic.com/about">
 <!-- Fonts: self-hosted Unbounded (display) / JetBrains Mono (labels) / Inter (body) -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded-latin-wght-normal.woff2" crossorigin>
@@ -35,15 +88,15 @@
 
 <header>
   <div class="wrap nav">
-    <a href="index.html" class="logo" aria-label="Anyu Trading">
+    <a href="./" class="logo" aria-label="Anyu Trading">
       <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 18.5L12 5.5l7.5 13"/><path d="M8.4 14.2h7.2"/></svg></span>
       Anyu<span class="logo-word">Trading</span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="services.html" data-i18n="nav.services">Услуги</a>
-      <a href="about.html" class="active" aria-current="page" data-i18n="nav.about">Обо мне</a>
-      <a href="blog.html" data-i18n="nav.blog">Статьи</a>
-      <a href="index.html#contact" class="cta" data-i18n="nav.cta">Заявка</a>
+      <a href="services" data-i18n="nav.services">Услуги</a>
+      <a href="about" class="active" aria-current="page" data-i18n="nav.about">Обо мне</a>
+      <a href="blog" data-i18n="nav.blog">Статьи</a>
+      <a href="./#contact" class="cta" data-i18n="nav.cta">Заявка</a>
     </nav>
     <div class="nav-tools">
       <div class="lang-switch" role="group" aria-label="Language">
@@ -96,6 +149,7 @@
       <div class="qr-card"><img src="qr-wechat.png" alt="WeChat" loading="lazy"><span data-i18n="wechat">WeChat</span></div>
     </div>
     <a class="mail-line" href="mailto:18310451411@163.com">18310451411@163.com</a>
+    <p class="about-links"><a href="services">Услуги и маршруты</a> · <a href="blog">Статьи о логистике и закупках</a></p>
   </div>
 </section>
 

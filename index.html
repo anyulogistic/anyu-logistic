@@ -17,19 +17,40 @@
 <meta property="og:description" content="Логистика, растаможка, поиск товара и оплата поставщику — из Китая в Россию под ключ.">
 <meta property="og:url" content="https://anyu-logistic.com/">
 <meta property="og:site_name" content="Anyu Trading">
+<meta property="og:image" content="https://anyu-logistic.com/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anyu Trading — доставка из Китая в Россию под ключ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Доставка из Китая в Россию: двойная очистка, белый таможенный">
+<meta name="twitter:description" content="Логистика, растаможка, поиск товара и оплата поставщику — из Китая в Россию под ключ.">
+<meta name="twitter:image" content="https://anyu-logistic.com/assets/og/home.jpg">
 
 <!-- Структурированные данные (JSON-LD) -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Anyu Trading",
-  "description": "Логистика из Китая в Россию: двойная очистка с налогами, белый таможенный, доставка до склада, поиск товара и оплата поставщику.",
-  "url": "https://anyu-logistic.com/",
-  "email": "18310451411@163.com",
-  "areaServed": ["RU", "KZ", "BY"],
-  "knowsLanguage": ["ru", "zh", "en"],
-  "sameAs": []
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://anyu-logistic.com/#org",
+   "name": "Anyu Trading",
+   "description": "Логистика из Китая в Россию: двойная очистка с налогами, белый таможенный, доставка до склада, поиск товара и оплата поставщику.",
+   "url": "https://anyu-logistic.com/",
+   "email": "18310451411@163.com",
+   "image": "https://anyu-logistic.com/assets/og/home.jpg",
+   "areaServed": ["RU", "KZ", "BY"],
+   "knowsLanguage": ["ru", "zh", "en"]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://anyu-logistic.com/#website",
+   "url": "https://anyu-logistic.com/",
+   "name": "Anyu Trading",
+   "inLanguage": "ru",
+   "publisher": {"@id": "https://anyu-logistic.com/#org"}
+  }
+ ]
 }
 </script>
 
@@ -66,9 +87,9 @@
       Anyu<span class="logo-word">Trading</span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="services.html" data-i18n="nav.services">Услуги</a>
-      <a href="about.html" data-i18n="nav.about">О нас</a>
-      <a href="blog.html" data-i18n="nav.blog">Блог</a>
+      <a href="services" data-i18n="nav.services">Услуги</a>
+      <a href="about" data-i18n="nav.about">О нас</a>
+      <a href="blog" data-i18n="nav.blog">Блог</a>
       <a href="#contact" class="cta" data-i18n="nav.cta">Заявка</a>
     </nav>
     <div class="nav-tools">
@@ -139,8 +160,12 @@
   <div class="wrap">
     <h2 class="section-title" data-i18n="routes.title">Маршруты и сроки</h2>
     <p class="section-sub" data-i18n="routes.sub">Отправляем из Гуанчжоу и Иу. Честные сроки — как есть.</p>
-    <div class="grid grid-2" id="routesGrid"></div>
-    <div class="route-badges" id="routeBadges"></div>
+    <div class="grid grid-2" id="routesGrid">
+      <article class="route-card reveal" style="--d:0ms"><div class="route-head"><div class="route-title"><span class="route-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 5.5h13v10h-13z"/><path d="M14.5 9h4l3.5 3.5v3h-7.5z"/><circle cx="5.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3>Авто / ТИР (карго)</h3></div><span class="route-time">12–15 дней</span></div><p>Грузовик через Хоргос, Маньчжурию или Суйфэньхэ. Надёжный и недорогой основной маршрут.</p></article><article class="route-card reveal" style="--d:70ms"><div class="route-head"><div class="route-title"><span class="route-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3" width="13" height="14" rx="3"/><path d="M5.5 9.5h13"/><circle cx="9.5" cy="13.2" r="1"/><circle cx="14.5" cy="13.2" r="1"/><path d="M8.5 20.5l1.8-3.5"/><path d="M15.5 20.5l-1.8-3.5"/><path d="M3 7h2.5"/><path d="M18.5 7H21"/></svg></span><h3>Железная дорога</h3></div><span class="route-time">18–25 дней</span></div><p>Поезд до Москвы — стабильные сроки, подходит для крупных партий.</p></article>
+    </div>
+    <div class="route-badges" id="routeBadges">
+      <span class="route-badge">Хоргос</span><span class="route-badge">Маньчжурия</span><span class="route-badge">Суйфэньхэ</span><span class="route-badge">Склад в Москве</span><span class="route-badge">Гуанчжоу</span><span class="route-badge">Иу</span>
+    </div>
   </div>
 </section>
 
@@ -167,7 +192,9 @@
   <div class="wrap">
     <h2 class="section-title" data-i18n="services.title">Что мы делаем</h2>
     <p class="section-sub" data-i18n="services.sub">Мы — ваш агент в Китае. Говорим по-русски, знаем логистику и таможню изнутри.</p>
-    <div class="grid grid-2" id="servicesGrid"></div>
+    <div class="grid grid-2" id="servicesGrid">
+      <article class="card reveal" style="--d:0ms"><span class="num">01</span><h3>Двойная очистка с налогами</h3><p>Таможня и все налоги на нас — вы платите фиксированную цену, груз приходит до двери.</p></article><article class="card reveal" style="--d:70ms"><span class="num">02</span><h3>Белый таможенный</h3><p>Официальное оформление по всем документам — для крупных партий и легальных схем.</p></article><article class="card reveal" style="--d:0ms"><span class="num">03</span><h3>Доставка до склада</h3><p>Полная логистика из Китая в Россию и СНГ: консолидация, упаковка, отправка, отслеживание.</p></article><article class="card reveal" style="--d:70ms"><span class="num">04</span><h3>Поиск товара</h3><p>Найдём нужный товар и надёжного поставщика под ваши параметры и бюджет.</p></article><article class="card reveal" style="--d:0ms"><span class="num">05</span><h3>Проверка качества</h3><p>Выезжаем на фабрику, проверяем образцы и партию до отправки. Фото- и видеоотчёт.</p></article><article class="card reveal" style="--d:70ms"><span class="num">06</span><h3>Оплата поставщику</h3><p>Переводим деньги за товар фабрике: вы переводите нам, мы платим поставщику и подтверждаем.</p></article><article class="card reveal" style="--d:0ms"><span class="num">07</span><h3>Перевод документов</h3><p>Переводим переписку, спецификации и документы — вы общаетесь только на русском.</p></article><article class="card reveal" style="--d:70ms"><span class="num">08</span><h3>Личное сопровождение</h3><p>Сопровождаем на переговорах и при визите на производство — мы рядом на каждом шаге.</p></article>
+    </div>
   </div>
 </section>
 
@@ -175,7 +202,9 @@
   <div class="wrap">
     <h2 class="section-title" data-i18n="process.title">Как мы работаем</h2>
     <p class="section-sub" data-i18n="process.sub">Простой процесс — вы присылаете запрос, мы берём остальное на себя.</p>
-    <div class="grid grid-4" id="processGrid"></div>
+    <div class="grid grid-4" id="processGrid">
+      <article class="card reveal" style="--d:0ms"><span class="num">01</span><h3>Вы присылаете запрос</h3><p>Расскажите, что нужно: товар или уже готовый груз, куда и когда доставить.</p></article><article class="card reveal" style="--d:70ms"><span class="num">02</span><h3>Считаем и предлагаем</h3><p>Просчитываем доставку и стоимость. Присылаем понятное предложение.</p></article><article class="card reveal" style="--d:140ms"><span class="num">03</span><h3>Находим и оплачиваем</h3><p>Если нужно — находим товар, проверяем фабрику и оплачиваем поставщику.</p></article><article class="card reveal" style="--d:210ms"><span class="num">04</span><h3>Доставляем до склада</h3><p>Оформляем, отправляем и отслеживаем груз до вашего склада.</p></article>
+    </div>
   </div>
 </section>
 
@@ -183,7 +212,9 @@
   <div class="wrap">
     <h2 class="section-title" data-i18n="blog.title">Полезные статьи</h2>
     <p class="section-sub" data-i18n="blog.sub">Делимся опытом логистики и закупок в Китае.</p>
-    <div id="blogList"></div>
+    <div id="blogList">
+      <a class="blog-item reveal" style="--d:0ms" href="blog/ozon-dekabr-chetyre-linii"><span class="tag">Ozon</span><h3>Почему к середине декабря склад на Ozon остаётся полным</h3><p>Холод, подарки, дом, авто: у четырёх линий декабрьского закупа разный срок жизни. Где ставить стоп-закуп и что проверить до заказа.</p></a><a class="blog-item reveal" style="--d:60ms" href="blog/avtoperevozki-uzkie-mesta"><span class="tag">Логистика</span><h3>Автоперевозки Китай–Россия: что реально срывает сроки</h3><p>Навигация и пломбы, сезонные ограничения, топливо, обратная загрузка и риски для водителей — разбор главных узких мест.</p></a>
+    </div>
   </div>
 </section>
 
@@ -313,9 +344,8 @@ var I18N = {
       title:"Полезные статьи",
       sub:"Делимся опытом логистики и закупок в Китае.",
       items:[
-        {tag:"Таможня", t:"Двойная очистка или белый таможенный: что выбрать для вашего груза", d:"Разбираем разницу между схемами, плюсы и минусы каждой."},
-        {tag:"Логистика", t:"Сколько стоит доставка из Китая в Россию в 2026 году", d:"Из чего складывается цена перевозки и растаможки, и как сэкономить."},
-        {tag:"Закупки", t:"Как найти товар и оплатить поставщика из России", d:"Пошагово: от поиска на 1688 до перевода денег фабрике."}
+        {tag:"Ozon", t:"Почему к середине декабря склад на Ozon остаётся полным", d:"Холод, подарки, дом, авто: у четырёх линий декабрьского закупа разный срок жизни. Где ставить стоп-закуп и что проверить до заказа.", link:"blog/ozon-dekabr-chetyre-linii"},
+        {tag:"Логистика", t:"Автоперевозки Китай–Россия: что реально срывает сроки", d:"Навигация и пломбы, сезонные ограничения, топливо, обратная загрузка и риски для водителей — разбор главных узких мест.", link:"blog/avtoperevozki-uzkie-mesta"}
       ]
     },
     contact: {
@@ -393,8 +423,7 @@ var I18N = {
       sub:"分享中国采购和物流的经验。",
       items:[
         {tag:"报关", t:"双清包税 vs 白关：你的货该怎么选", d:"两种方式有什么区别，各自的优缺点。"},
-        {tag:"物流", t:"2026 年中国到俄罗斯运费多少", d:"运费和报关费由什么组成，怎么省钱。"},
-        {tag:"采购", t:"人在俄罗斯，怎么找货和付货款", d:"从 1688 找货到付款给工厂，一步步来。"}
+
       ]
     },
     contact: {
@@ -471,9 +500,8 @@ var I18N = {
       title:"Useful articles",
       sub:"Sharing logistics and sourcing experience from China.",
       items:[
-        {tag:"Customs", t:"DDP vs white customs clearance: which to choose", d:"The difference between the schemes, pros and cons of each."},
-        {tag:"Logistics", t:"How much does China-to-Russia shipping cost in 2026", d:"What makes up shipping and customs costs, and how to save."},
-        {tag:"Sourcing", t:"How to source and pay suppliers from Russia", d:"Step by step, from 1688 to paying the factory."}
+        {tag:"Ozon", t:"Why a full warehouse is waiting for you in mid-December on Ozon", d:"Cold, gifts, home, auto: the four December lines have different lifespans. When to stop buying, why high-ticket items burn beginners, and what to check before you order.", link:"blog/ozon-dekabr-chetyre-linii"},
+        {tag:"Logistics", t:"China–Russia road freight: what really delays your cargo", d:"Navigation and seals, seasonal limits, fuel, return loads and driver risks — the main bottlenecks broken down.", link:"blog/avtoperevozki-uzkie-mesta"}
       ]
     },
     contact: {
@@ -493,6 +521,13 @@ var I18N = {
 };
 
 var lang = 'ru';
+// Русская версия секций лежит прямо в HTML (Yandex видит её без JS).
+// Запоминаем разметку и возвращаем её при переключении обратно на RU.
+var STATIC_RU = {};
+['routesGrid','routeBadges','servicesGrid','processGrid','blogList'].forEach(function(id){
+  var el = document.getElementById(id);
+  if (el) STATIC_RU[id] = el.innerHTML;
+});
 
 function render(l){
   lang = l;
@@ -521,32 +556,32 @@ function render(l){
 
   // 服务卡片
   var sg = document.getElementById('servicesGrid');
-  sg.innerHTML = d.services.items.map(function(x,i){
+  sg.innerHTML = (l === 'ru') ? STATIC_RU.servicesGrid : d.services.items.map(function(x,i){
     return '<article class="card reveal" style="--d:'+((i%2)*70)+'ms"><span class="num">'+pad(i+1)+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p></article>';
   }).join('');
 
   // 线路卡片
   var rg = document.getElementById('routesGrid');
-  rg.innerHTML = d.routes.items.map(function(x,i){
+  rg.innerHTML = (l === 'ru') ? STATIC_RU.routesGrid : d.routes.items.map(function(x,i){
     return '<article class="route-card reveal" style="--d:'+(i*70)+'ms"><div class="route-head"><div class="route-title"><span class="route-ico" aria-hidden="true">'+(routeIcons[i]||routeIcons[0])+'</span><h3>'+x.t+'</h3></div><span class="route-time">'+x.time+'</span></div><p>'+x.d+'</p></article>';
   }).join('');
 
   // 口岸/仓点徽章
   var rb = document.getElementById('routeBadges');
-  rb.innerHTML = d.routes.badges.map(function(b){
+  rb.innerHTML = (l === 'ru') ? STATIC_RU.routeBadges : d.routes.badges.map(function(b){
     return '<span class="route-badge">'+b+'</span>';
   }).join('');
 
   // 流程卡片
   var pg = document.getElementById('processGrid');
-  pg.innerHTML = d.process.items.map(function(x,i){
+  pg.innerHTML = (l === 'ru') ? STATIC_RU.processGrid : d.process.items.map(function(x,i){
     return '<article class="card reveal" style="--d:'+(i*70)+'ms"><span class="num">'+pad(i+1)+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p></article>';
   }).join('');
 
   // 博客
   var bl = document.getElementById('blogList');
-  bl.innerHTML = d.blog.items.map(function(x,i){
-    return '<a class="blog-item reveal" style="--d:'+(i*60)+'ms" href="blog.html"><span class="tag">'+x.tag+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p></a>';
+  bl.innerHTML = (l === 'ru') ? STATIC_RU.blogList : d.blog.items.map(function(x,i){
+    return '<a class="blog-item reveal" style="--d:'+(i*60)+'ms" href="'+(x.link||'blog')+'"><span class="tag">'+x.tag+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p></a>';
   }).join('');
 
   // 滚动出现动画

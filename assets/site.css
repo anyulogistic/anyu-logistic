@@ -592,6 +592,20 @@ section .wrap > * + .section-title{margin-top:64px}
 .views .eye{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
 .views b{background:var(--ink);color:var(--signal);padding:2px 8px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.5}
 
+/* ---------- Article SEO blocks: cover figure, FAQ sub-headings, in-text links, author box ---------- */
+.article figure.cover{margin:0 0 30px;border:2px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--signal);overflow:hidden;background:var(--ink);line-height:0}
+.article figure.cover img{display:block;width:100%;height:auto}
+.article h3{font-family:var(--font-body);font-size:17.5px;font-weight:700;line-height:1.4;color:var(--ink);margin:24px 0 8px}
+.article-body a{color:var(--ink);font-weight:600;border-bottom:2px solid var(--signal)}
+.article-body a:hover{background:var(--signal)}
+.article .author-box{display:flex;gap:16px;align-items:flex-start;background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:20px 22px;margin-top:36px;box-shadow:6px 6px 0 var(--signal)}
+.article .author-box img{width:64px;height:64px;flex:0 0 auto;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
+.article .author-box .author-label{display:block;font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.article .author-box strong{display:block;font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--ink);background:none;padding:0;margin-bottom:6px}
+.article .author-box p{font-size:14.5px;line-height:1.65;color:var(--muted);margin-bottom:8px}
+.article .author-box a{font-family:var(--font-mono);font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--signal);display:inline-block}
+.article .author-box a:hover{background:var(--signal)}
+
 /* ---------- Opening loader (ink curtain that splits in two; pure CSS timing, JS only counts) ---------- */
 .loader{position:fixed;inset:0;z-index:9500;pointer-events:none;animation:ldHide 0s linear 1.62s forwards}
 @keyframes ldHide{to{visibility:hidden}}

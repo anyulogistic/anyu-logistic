@@ -6,7 +6,28 @@
 <title>Блог — Anyu Trading | Логистика и закупки из Китая</title>
 <meta name="description" content="Полезные статьи о логистике из Китая в Россию, растаможке, поиске товаров и оплате поставщикам.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://anyu-logistic.com/blog.html">
+<link rel="canonical" href="https://anyu-logistic.com/blog">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Anyu Trading">
+<meta property="og:title" content="Статьи — Anyu Trading | Логистика и закупки из Китая">
+<meta property="og:description" content="Полезные статьи о логистике из Китая в Россию, растаможке, поиске товаров и оплате поставщикам.">
+<meta property="og:url" content="https://anyu-logistic.com/blog">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"Blog",
+ "@id":"https://anyu-logistic.com/blog#blog",
+ "name":"Статьи Anyu Trading",
+ "url":"https://anyu-logistic.com/blog",
+ "inLanguage":"ru",
+ "publisher":{"@type":"Organization","name":"Anyu Trading","url":"https://anyu-logistic.com/"},
+ "blogPost":[
+  {"@type":"BlogPosting","headline":"Почему к середине декабря склад на Ozon остаётся полным","url":"https://anyu-logistic.com/blog/ozon-dekabr-chetyre-linii","datePublished":"2026-12-18","inLanguage":"ru"},
+  {"@type":"BlogPosting","headline":"Автоперевозки Китай–Россия: что реально срывает сроки","url":"https://anyu-logistic.com/blog/avtoperevozki-uzkie-mesta","datePublished":"2026-12-07","inLanguage":"ru"}
+ ]
+}
+</script>
 <!-- Fonts: self-hosted Unbounded (display) / JetBrains Mono (labels) / Inter (body) -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded-latin-wght-normal.woff2" crossorigin>
@@ -35,15 +56,15 @@
 
 <header>
   <div class="wrap nav">
-    <a href="index.html" class="logo" aria-label="Anyu Trading">
+    <a href="./" class="logo" aria-label="Anyu Trading">
       <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 18.5L12 5.5l7.5 13"/><path d="M8.4 14.2h7.2"/></svg></span>
       Anyu<span class="logo-word">Trading</span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="services.html" data-i18n="nav.services">Услуги</a>
-      <a href="about.html" data-i18n="nav.about">Обо мне</a>
-      <a href="blog.html" class="active" aria-current="page" data-i18n="nav.blog">Статьи</a>
-      <a href="index.html#contact" class="cta" data-i18n="nav.cta">Заявка</a>
+      <a href="services" data-i18n="nav.services">Услуги</a>
+      <a href="about" data-i18n="nav.about">Обо мне</a>
+      <a href="blog" class="active" aria-current="page" data-i18n="nav.blog">Статьи</a>
+      <a href="./#contact" class="cta" data-i18n="nav.cta">Заявка</a>
     </nav>
     <div class="nav-tools">
       <div class="lang-switch" role="group" aria-label="Language">
@@ -65,7 +86,12 @@
 
 <section class="page-body">
   <div class="wrap">
-    <div class="blog-grid" id="blogGrid"></div>
+    <div class="blog-grid" id="blogGrid">
+      <a class="post reveal" style="--d:0ms" href="blog/ozon-dekabr-chetyre-linii"><span class="tag">Ozon</span><h2>Почему к середине декабря склад на Ozon остаётся полным</h2><p>Холод, подарки, дом, авто: у четырёх линий декабрьского закупа разный срок жизни. Где ставить стоп-закуп, почему не стоит гнаться за высоким чеком и что проверить до заказа.</p><span class="more">Читать дальше</span></a>
+      <a class="post reveal" style="--d:70ms" href="blog/avtoperevozki-uzkie-mesta"><span class="tag">Логистика</span><h2>Автоперевозки Китай–Россия: что реально срывает сроки</h2><p>Навигация и пломбы, сезонные ограничения, топливо, обратная загрузка и риски для водителей — разбор главных узких мест.</p><span class="more">Читать дальше</span></a>
+      <div class="post is-soon reveal" style="--d:140ms"><span class="tag">Логистика</span><h2>Сколько стоит доставка из Китая в Россию в 2026 году</h2><p>Из чего складывается цена перевозки и растаможки, и как сэкономить на доставке.</p><span class="soon">Скоро</span></div>
+      <div class="post is-soon reveal" style="--d:210ms"><span class="tag">Закупки</span><h2>Как найти товар и оплатить поставщика из России</h2><p>Пошагово: от поиска на 1688 до перевода денег фабрике — без риска потерять платёж.</p><span class="soon">Скоро</span></div>
+    </div>
   </div>
 </section>
 
@@ -88,10 +114,10 @@ var I18N = {
     nav:{ services:"Услуги", about:"Обо мне", blog:"Статьи", cta:"Заявка" },
     footer:{ tag:"Логистика, растаможка и закупки из Китая в Россию." },
     posts:[
-      {tag:"Ozon", t:"Почему к середине декабря склад на Ozon остаётся полным", d:"Холод, подарки, дом, авто: у четырёх линий декабрьского закупа разный срок жизни. Где ставить стоп-закуп, почему не стоит гнаться за высоким чеком и что проверить до заказа.", link:"blog/ozon-dekabr-chetyre-linii.html"},
-      {tag:"Логистика", t:"Автоперевозки Китай–Россия: что реально срывает сроки", d:"Навигация и пломбы, сезонные ограничения, топливо, обратная загрузка и риски для водителей — разбор главных узких мест.", link:"blog/avtoperevozki-uzkie-mesta.html"},
-      {tag:"Логистика", t:"Сколько стоит доставка из Китая в Россию в 2026 году", d:"Из чего складывается цена перевозки и растаможки, и как сэкономить на доставке.", link:"blog/stoimost-dostavki.html", soon:true},
-      {tag:"Закупки", t:"Как найти товар и оплатить поставщика из России", d:"Пошагово: от поиска на 1688 до перевода денег фабрике — без риска потерять платёж.", link:"blog/poisk-i-oplata.html", soon:true}
+      {tag:"Ozon", t:"Почему к середине декабря склад на Ozon остаётся полным", d:"Холод, подарки, дом, авто: у четырёх линий декабрьского закупа разный срок жизни. Где ставить стоп-закуп, почему не стоит гнаться за высоким чеком и что проверить до заказа.", link:"blog/ozon-dekabr-chetyre-linii"},
+      {tag:"Логистика", t:"Автоперевозки Китай–Россия: что реально срывает сроки", d:"Навигация и пломбы, сезонные ограничения, топливо, обратная загрузка и риски для водителей — разбор главных узких мест.", link:"blog/avtoperevozki-uzkie-mesta"},
+      {tag:"Логистика", t:"Сколько стоит доставка из Китая в Россию в 2026 году", d:"Из чего складывается цена перевозки и растаможки, и как сэкономить на доставке.", link:"blog/stoimost-dostavki", soon:true},
+      {tag:"Закупки", t:"Как найти товар и оплатить поставщика из России", d:"Пошагово: от поиска на 1688 до перевода денег фабрике — без риска потерять платёж.", link:"blog/poisk-i-oplata", soon:true}
     ]
   },
   zh: {
@@ -101,10 +127,10 @@ var I18N = {
     nav:{ services:"业务介绍", about:"个人简介", blog:"文章", cta:"立即询价" },
     footer:{ tag:"中国到俄罗斯的物流、报关与采购。" },
     posts:[
-      {tag:"Ozon", t:"为什么到12月中旬，Ozon 店铺的仓库还是满的", d:"冷、礼、家、车四条线生命周期完全不同，备货逻辑也得分开算。什么时候停止补货、为什么别迷信高客单、下单前要核哪几条红线。", link:"blog/ozon-dekabr-chetyre-linii.html"},
-      {tag:"物流", t:"中俄公路运输：真正拖慢时效的是什么", d:"导航与铅封、季节限行、燃油、回程车源、司机风险——拆解这条线的核心瓶颈。", link:"blog/avtoperevozki-uzkie-mesta.html"},
-      {tag:"物流", t:"2026 年中国到俄罗斯运费多少", d:"运费和报关费由什么组成，怎么省钱。", link:"blog/stoimost-dostavki.html", soon:true},
-      {tag:"采购", t:"人在俄罗斯，怎么找货和付货款", d:"从 1688 找货到付款给工厂，一步步来，不踩坑。", link:"blog/poisk-i-oplata.html", soon:true}
+      {tag:"Ozon", t:"为什么到12月中旬，Ozon 店铺的仓库还是满的", d:"冷、礼、家、车四条线生命周期完全不同，备货逻辑也得分开算。什么时候停止补货、为什么别迷信高客单、下单前要核哪几条红线。", link:"blog/ozon-dekabr-chetyre-linii"},
+      {tag:"物流", t:"中俄公路运输：真正拖慢时效的是什么", d:"导航与铅封、季节限行、燃油、回程车源、司机风险——拆解这条线的核心瓶颈。", link:"blog/avtoperevozki-uzkie-mesta"},
+      {tag:"物流", t:"2026 年中国到俄罗斯运费多少", d:"运费和报关费由什么组成，怎么省钱。", link:"blog/stoimost-dostavki", soon:true},
+      {tag:"采购", t:"人在俄罗斯，怎么找货和付货款", d:"从 1688 找货到付款给工厂，一步步来，不踩坑。", link:"blog/poisk-i-oplata", soon:true}
     ]
   },
   en: {
@@ -114,15 +140,16 @@ var I18N = {
     nav:{ services:"Services", about:"About me", blog:"Articles", cta:"Get a quote" },
     footer:{ tag:"Logistics, customs and sourcing from China to Russia." },
     posts:[
-      {tag:"Ozon", t:"Why a full warehouse is waiting for you in mid-December on Ozon", d:"Cold, gifts, home, auto: the four December lines have different lifespans. When to stop buying, why high-ticket items burn beginners, and what to check before you order.", link:"blog/ozon-dekabr-chetyre-linii.html"},
-      {tag:"Logistics", t:"China–Russia road freight: what really delays your cargo", d:"Navigation and seals, seasonal limits, fuel, return loads and driver risks — the main bottlenecks broken down.", link:"blog/avtoperevozki-uzkie-mesta.html"},
-      {tag:"Logistics", t:"How much does China-to-Russia shipping cost in 2026", d:"What makes up shipping and customs costs, and how to save.", link:"blog/stoimost-dostavki.html", soon:true},
-      {tag:"Sourcing", t:"How to source and pay suppliers from Russia", d:"Step by step, from 1688 to paying the factory — without risking your payment.", link:"blog/poisk-i-oplata.html", soon:true}
+      {tag:"Ozon", t:"Why a full warehouse is waiting for you in mid-December on Ozon", d:"Cold, gifts, home, auto: the four December lines have different lifespans. When to stop buying, why high-ticket items burn beginners, and what to check before you order.", link:"blog/ozon-dekabr-chetyre-linii"},
+      {tag:"Logistics", t:"China–Russia road freight: what really delays your cargo", d:"Navigation and seals, seasonal limits, fuel, return loads and driver risks — the main bottlenecks broken down.", link:"blog/avtoperevozki-uzkie-mesta"},
+      {tag:"Logistics", t:"How much does China-to-Russia shipping cost in 2026", d:"What makes up shipping and customs costs, and how to save.", link:"blog/stoimost-dostavki", soon:true},
+      {tag:"Sourcing", t:"How to source and pay suppliers from Russia", d:"Step by step, from 1688 to paying the factory — without risking your payment.", link:"blog/poisk-i-oplata", soon:true}
     ]
   }
 };
 
 var lang = 'ru';
+var RU_GRID = document.getElementById('blogGrid').innerHTML;
 
 function render(l){
   lang = l;
@@ -135,6 +162,7 @@ function render(l){
   });
   var grid = document.getElementById('blogGrid');
   var more = (lang==='zh'?'阅读全文':lang==='en'?'Read more':'Читать дальше');
+  if (l === 'ru'){ grid.innerHTML = RU_GRID; if (window.observeReveal) window.observeReveal(); document.querySelectorAll('.lang-switch button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang')===l); }); return; }
   grid.innerHTML = d.posts.map(function(x,i){
     if (x.soon){
       return '<div class="post is-soon reveal" style="--d:'+(i*70)+'ms"><span class="tag">'+x.tag+'</span><h2>'+x.t+'</h2><p>'+x.d+'</p><span class="soon">'+d.soonLabel+'</span></div>';

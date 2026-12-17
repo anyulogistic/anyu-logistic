@@ -2,36 +2,36 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://anyu-logistic.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://anyu-logistic.com/services.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://anyu-logistic.com/services</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://anyu-logistic.com/about.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://anyu-logistic.com/about</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://anyu-logistic.com/blog.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://anyu-logistic.com/blog</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://anyu-logistic.com/blog/avtoperevozki-uzkie-mesta.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://anyu-logistic.com/blog/avtoperevozki-uzkie-mesta</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://anyu-logistic.com/blog/ozon-dekabr-chetyre-linii.html</loc>
+    <loc>https://anyu-logistic.com/blog/ozon-dekabr-chetyre-linii</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

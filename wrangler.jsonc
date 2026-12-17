@@ -1,0 +1,10 @@
+{
+  // Static-assets-only Worker: serves the site from the repo root and uses 404.html for unknown paths.
+  "name": "anyu-logistic-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

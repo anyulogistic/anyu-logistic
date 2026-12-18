@@ -1,4 +1,4 @@
-/* Anyu Trading — shared UI behaviours (opening loader, menu, pill header, scroll reveal, scroll fx) */
+/* Anyu Logistic — shared UI behaviours (opening loader, menu, pill header, scroll reveal, scroll fx) */
 (function(){
   'use strict';
 
